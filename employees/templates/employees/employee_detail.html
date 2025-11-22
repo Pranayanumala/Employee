@@ -1,0 +1,34 @@
+{% extends 'employees/base.html' %}
+
+{% block content %}
+<div class="card">
+    <div class="card-header">
+        <h2>Employee Details</h2>
+    </div>
+    <div class="card-body">
+        <div class="detail-grid">
+            <div>
+                <h3>{{ employee.first_name }} {{ employee.last_name }}</h3>
+                <p><strong>Email:</strong> {{ employee.email }}</p>
+                <p><strong>Department:</strong> {{ employee.department }}</p>
+                <p><strong>Job Title:</strong> {{ employee.job_title }}</p>
+            </div>
+            <div>
+                <p><strong>Salary:</strong> {{ employee.salary }}</p>
+                <p><strong>Date Joined:</strong> {{ employee.date_joined }}</p>
+                <p><strong>Status:</strong>
+                    {% if employee.is_active %}
+                        <span class="badge badge-success">Active</span>
+                    {% else %}
+                        <span class="badge badge-danger">Inactive</span>
+                    {% endif %}
+                </p>
+            </div>
+        </div>
+        <div class="form-actions">
+            <a href="{% url 'employee_update' employee.pk %}" class="btn-primary">Edit</a>
+            <a href="{% url 'employee_list' %}" class="btn-secondary">Back to List</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

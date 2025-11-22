@@ -1,0 +1,62 @@
+{% extends 'employees/base.html' %}
+
+{% block content %}
+<div class="card">
+    <div class="card-header">
+        <h2>Employees</h2>
+        <form method="get" class="search-form">
+            <input type="text" name="q" placeholder="Search by name or department"
+                   value="{{ search_query }}" />
+            <button type="submit">Search</button>
+        </form>
+        <a href="{% url 'employee_create' %}" class="btn-primary">+ Add Employee</a>
+    </div>
+
+    <div class="card-body">
+        {% if employees %}
+        <table class="styled-table" id="employeeTable">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Name</th>
+                    <th>Department</th>
+                    <th>Job Title</th>
+                    <th>Salary</th>
+                    <th>Active</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for emp in employees %}
+                <tr>
+                    <td>{{ forloop.counter }}</td>
+                    <td>
+                        <a href="{% url 'employee_detail' emp.pk %}">
+                            {{ emp.first_name }} {{ emp.last_name }}
+                        </a>
+                    </td>
+                    <td>{{ emp.department }}</td>
+                    <td>{{ emp.job_title }}</td>
+                    <td>{{ emp.salary }}</td>
+                    <td>
+                        {% if emp.is_active %}
+                            <span class="badge badge-success">Active</span>
+                        {% else %}
+                            <span class="badge badge-danger">Inactive</span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        <a href="{% url 'employee_update' emp.pk %}" class="btn-small">Edit</a>
+                        <a href="{% url 'employee_delete' emp.pk %}" class="btn-small btn-danger"
+                           onclick="return confirmDelete();">Delete</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+            <p>No employees found. <a href="{% url 'employee_create' %}">Add the first employee</a>.</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,29 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Employee Management</title>
+    <link rel="stylesheet" href="{% static 'employees/css/style.css' %}">
+</head>
+<body>
+    <header class="topbar">
+        <div class="logo">Employee<span>MS</span></div>
+        <nav class="nav-links">
+            <a href="{% url 'employee_list' %}">Employees</a>
+            <a href="{% url 'employee_create' %}">Add Employee</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <footer class="footer">
+        <p>&copy; {{ now|default:"" }} Employee Management System</p>
+    </footer>
+
+    <script src="{% static 'employees/js/main.js' %}"></script>
+</body>
+</html>
